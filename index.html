@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Kiss Day 💋</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3,#ff5f6d);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.container{
+    text-align:center;
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,0.15);
+    padding:40px;
+    border-radius:20px;
+    width:90%;
+    max-width:600px;
+    transition:all 0.8s ease;
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:1.1rem;
+    margin-bottom:25px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+    background:white;
+    color:#ff4b6e;
+    font-weight:600;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ffe6eb;
+}
+
+.hearts{
+    position:absolute;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    overflow:hidden;
+    z-index:1;
+}
+
+.hearts span{
+    position:absolute;
+    bottom:-50px;
+    font-size:20px;
+    animation:float 6s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes float{
+    0%{transform:translateY(0) scale(1);}
+    100%{transform:translateY(-110vh) scale(1.5);}
+}
+
+.lip{
+    font-size:80px;
+    animation:kiss 1s ease forwards;
+}
+
+@keyframes kiss{
+    0%{transform:scale(0) rotate(-20deg); opacity:0;}
+    100%{transform:scale(1.3) rotate(0deg); opacity:1;}
+}
+
+.explode{
+    position:absolute;
+    font-size:25px;
+    animation:explodeAnim 1s ease forwards;
+}
+
+@keyframes explodeAnim{
+    0%{opacity:1; transform:translate(0,0);}
+    100%{opacity:0; transform:translate(var(--x), var(--y));}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<div class="container" id="box">
+    <h1>Happy Kiss Day 💋</h1>
+    <p>You are the sweetest part of my life…<br>
+    Every kiss from you feels like magic ✨</p>
+    <button onclick="nextPage()">Continue 💕</button>
+</div>
+
+<script>
+const heartsContainer = document.querySelector('.hearts');
+
+function createHearts(){
+    const heart = document.createElement('span');
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = Math.random()*20 + 15 + "px";
+    heart.style.animationDuration = (Math.random()*3 + 3) + "s";
+    heartsContainer.appendChild(heart);
+    setTimeout(()=>{heart.remove();},6000);
+}
+setInterval(createHearts,300);
+
+function nextPage(){
+    const box = document.getElementById('box');
+    box.innerHTML = `
+        <h1>One Last Thing... 💕</h1>
+        <p>Come closer to the screen...<br>
+        I have something special for you 😘</p>
+        <button onclick="kiss()">Kiss Me 💋</button>
+    `;
+}
+
+function kiss(){
+    const box = document.getElementById('box');
+    box.innerHTML = `<div class="lip">💋</div>
+                     <h1>Muahhhh 😘</h1>
+                     <p>You just kissed the screen! ❤️</p>`;
+
+    explodeHearts();
+}
+
+function explodeHearts(){
+    for(let i=0;i<20;i++){
+        const heart = document.createElement("div");
+        heart.classList.add("explode");
+        heart.innerHTML="💖";
+        heart.style.left="50%";
+        heart.style.top="50%";
+        heart.style.setProperty('--x', (Math.random()*400-200)+"px");
+        heart.style.setProperty('--y', (Math.random()*400-200)+"px");
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),1000);
+    }
+}
+</script>
+
+</body>
+</html>
